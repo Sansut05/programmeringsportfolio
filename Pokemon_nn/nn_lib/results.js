@@ -42,8 +42,10 @@ function saveResults(epoch, trainingAccuracy,validationAccuracy){
 }
 
 
+
+
 function downloadData(){
-    let = saveData = {
+    let saveData = {
         results,
         hyperparameters,
         startWeights,
@@ -63,4 +65,37 @@ function downloadData(){
     link.href = URL.createObjectURL(file);
     link.download = "pokemon_results.json";
     link.click();
+}
+
+function saveTestResults(testAccuracy){
+    testResults.push({
+        testAccuracy
+        
+    });
+}
+
+function downloadTestData(){
+    let saveTestData = {
+        testResults,
+        hyperparameters,
+
+      
+    };
+
+    let file = new Blob([JSON.stringify(saveTestData,null,2)],{type:  "application/json"});
+
+    let link = document.createElement("a");
+
+    link.href = URL.createObjectURL(file);
+    link.download = "pokemon_testResults.json";
+    link.click();
+}
+
+
+function testModel(){
+
+   let test = evaluateNetwork(sets.TestSet, nn);
+
+    console.log("Test accuracy:", test.accuracy);
+     saveTestResults(test.accuracy)
 }

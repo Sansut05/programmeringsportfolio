@@ -1,9 +1,10 @@
 var currentPage = 'page1'
 let nn;
 let results = [];
+let testResults = [];
 let hyperparameters;
 let startWeights;
-let input_nodes = 18
+let input_nodes = 16
 let hidden_nodes = 2
 let output_nodes = 1
 
@@ -51,7 +52,7 @@ function  setup() {
       bias_o: nn.bias_o.data.map(row => [...row])
    }
 
-   let epochs = 10;
+   let epochs = 100;
    hyperparameters = {
        input_nodes,
        hidden_nodes,
@@ -67,9 +68,7 @@ function  setup() {
          let inputs = sample.inputFirst.concat(sample.inputSecond);
 
          nn.train(inputs, [sample.targetV]);
-         
-         
-         
+
       }
       
       let training = evaluateNetwork(normalizedTrainingSet,nn)
@@ -110,8 +109,11 @@ function  setup() {
    
 }
 
+
+
 /*function draw(){
    
+
 }*/
 /* a.randomize();
 let b = a.transpose();

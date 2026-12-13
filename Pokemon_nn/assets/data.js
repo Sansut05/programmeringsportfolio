@@ -1,8 +1,5 @@
 let table           // Her gemmer vi den rå CSV fil fra p5's loadTable
 let data = []       // Her gemmer vi vores rensede data 
-
-
-
 let sets 
 let normalizedTrainingSet
 let minMaxValues = []
@@ -13,14 +10,13 @@ let Trainfile = './assets/train2.csv'
 
 let featV = [
     'Type 1',
-    'Type 2',
+     'Type 2',
     'HP',
     'Attack',
     'Defense',
     'Sp. Atk',
     'Sp. Def',
-    'Speed',
-    'Legendary'
+    'Speed'
 ]
 //var colY = "bill_depth_mm"      // Y-aksen: Variabel 2 (input)
 
@@ -31,7 +27,7 @@ let featV = [
 
 
 function preload() {
-    // Indlæs data fil før programmet starter
+    // Indlæser datafil før programmet starter
     table = loadTable(Trainfile, 'csv', 'header')
     
     console.log(table);

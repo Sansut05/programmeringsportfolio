@@ -81,14 +81,14 @@ this.learning_rate =0.1;
         let hidden_T = Matrix.transpose(hidden);
         let weight_ho_deltas = Matrix.multiply(gradients, hidden_T);
 
-        //console.log("Weights before update:");
-        //this.weights_ho.print();
-
-
         //calculate the hidden layer errors
         let who_t = Matrix.transpose(this.weights_ho);
         let hidden_errors = Matrix.multiply(who_t, output_errors);
         
+        //console.log("Weights before update:");
+        //this.weights_ho.print();
+
+
         //adjust the weights by deltas
         this.weights_ho.add(weight_ho_deltas);
         //adjust the bias by iyd deltas (which is just the gradient)
