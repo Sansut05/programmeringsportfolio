@@ -10,7 +10,7 @@ let Trainfile = './assets/train2.csv'
 
 let featV = [
     'Type 1',
-     'Type 2',
+    'Type 2',
     'HP',
     'Attack',
     'Defense',
