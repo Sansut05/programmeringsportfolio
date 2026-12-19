@@ -4,16 +4,11 @@ constructor(rows, cols){
     this.rows = rows;
     this.cols = cols;
     this.data = [];
-    //console.log(rows, cols)
+    
     this.data = Array(this.rows).fill().map(() => Array(this.cols).fill(0));
 
 
-   /* for (let i = 0; i < this.rows; i++){
-        this.data[i] = [];
-        for (let j = 0; j < this.cols; j++){
-            this.data[i][j] = 0;
-        }
-    } */   
+   
 }
 
 static fromArray(arr){
@@ -28,21 +23,14 @@ static fromArray(arr){
 static subtract(a, b){
     
     if(a.rows !== b.rows || a.cols !==b.cols){
-       // console.log('Columns and Rows of A must match Columns and Rows of B.');
+       
         return;
     }
     //return a new Matrix a-b
     return new Matrix(a.rows, a.cols)
       .map((_, i, j) => a.data[i][j] - b.data[i][j]);
     
-      // gamle før gothub
-    /*let result = new Matrix(a.rows, a.cols);
-    for (let i = 0; i < result.rows; i++){
-        for (let j = 0; j < result.cols; j++){
-           result.data[i][j] = a.data[i][j] - b.data[i][j];
-        }
-   }
-   return result;*/
+     
 }
 
 toArray(){
@@ -99,8 +87,6 @@ static multiply(a, b){
 
     // matrix product
         if(a.cols !== b.rows){
-            
-           //console.log('Columns of A must match rows of B')
             return undefined;
         }
 
@@ -116,18 +102,15 @@ static multiply(a, b){
                 result.data[i][j] = sum;
             }
         }
-        //console.log(result);
+       
         return result;
 
 }
   multiply(n) {
     if (n instanceof Matrix) {
       if (this.rows !== n.rows || this.cols !== n.cols) {
-       // console.log('Columns and Rows of A must match Columns and Rows of B.');
         return;
       }
-
-      // hadamard product
       return this.map((e, i, j) => e * n.data[i][j]);
     } else {
       // Scalar product

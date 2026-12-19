@@ -18,10 +18,9 @@ let featV = [
     'Sp. Def',
     'Speed'
 ]
-//var colY = "bill_depth_mm"      // Y-aksen: Variabel 2 (input)
 
-//First_pokemon_id,Second_pokemon_id,Type 1_first,Type 2_first,HP_first,Attack_first,Defense_first,Sp. Atk_first,Sp. Def_first,Speed_first,Generation_first,Legendary_first,height_first,weight_first,base_experience_first,Type 1_second,Type 2_second,HP_second,Attack_second,Defense_second,Sp. Atk_second,Sp. Def_second,Speed_second,Generation_second,Legendary_second,height_second,weight_second,base_experience_second
-//var colLabel = "Winner" // Facit: Hvilken gruppe hører man til?
+
+
 
 
 
@@ -47,23 +46,19 @@ function cleanData(){
         let inputSecond = featV.map(feature =>{
             return Number(row.get(feature + '_second'));
         });
-        //var colX = "First_pokemon_id"     // X-aksen: Variabel 1 (input)
         
-        // featV = Number()
         let targetV = Number(row.get("Winner"));
         
         let pokemon1 = Number(row.get("First_pokemon_id"));
-        // let pokemon2 = Number(row.get(" Second_pokemon_id")) 
+        
         if( pokemon1 === targetV){
             targetV = 1
             console.log("one winn")
-            //console.log(targetV,"værdi")
             select('#Winner').html("win")
             
         }else{
             targetV = 0
             console.log("to win")
-            //console.log(targetV,"værdi")
             select('#Winner').html("los")
         }
         
@@ -80,8 +75,6 @@ function cleanData(){
         console.log("Winner:", data[0].targetV);
         console.log(data[1]);
         
-        //var ba = Object.keys(targetV)
-        //var Winner = ba
         
         select('#Winner').html()
     }
@@ -99,9 +92,6 @@ function cleanData(){
         
         let TestSet = data.slice(data.length * 0.9);
         
-        
-        //const ValidatnonSet = data
-        //const TestSet = data
         return{TrainingSet,ValidationSet,TestSet}
         
     }
@@ -115,7 +105,7 @@ function normalize(value, min, max) {
 
 function normalizeData(TrainingSet,ValidationSet,TestSet){
 console.log("Modtaget TrainingSet:", TrainingSet);
-    for (let i = 2; i <= 7; i++) {
+    for (let i = 0; i <= 7; i++) {
 
     let values = TrainingSet.flatMap(p => [
         p.inputFirst[i],

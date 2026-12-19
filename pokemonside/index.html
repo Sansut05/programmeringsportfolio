@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gotta Predict 'em All</title>
+
+    <link rel="stylesheet" href="index.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="index.js" defer></script>
+</head>
+
+<body>
+
+<main class="container">
+
+    
+
+    <section id="page1" class="page">
+
+        <header>
+            <img
+                src="assets/gott.jpg"
+                alt="Gotta Predict 'em All"
+                class="site-logo"
+            >
+
+            <h1>Pokémon Battle Predictor</h1>
+        </header>
+
+        <form id="predictionForm">
+
+            <div class="pokemon-container">
+
+              
+
+                <div class="pokemon">
+
+                    <h2>Your Pokémon</h2>
+
+                    <div class="pokemon-image">
+                        <img
+                            id="sprite1"
+                            alt="Your Pokémon"
+                            class="pokemon-sprite"
+                        >
+                    </div>
+
+                    <div class="name-field">
+                        <label for="name1">Choose your Pokémon</label>
+
+                        <input
+                            type="text"
+                            id="name1"
+                            placeholder="Search Pokédex..."
+                            autocomplete="off"
+                            required
+                        >
+
+                        <div id="list1" class="suggestions"></div>
+                    </div>
+
+                    <div class="stats">
+
+                        <div class="field">
+                            <label for="hp1">HP</label>
+                            <input type="number" id="hp1" min="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="attack1">Attack</label>
+                            <input type="number" id="attack1" min="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="defense1">Defense</label>
+                            <input type="number" id="defense1" min="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="spatk1">Sp. Atk</label>
+                            <input type="number" id="spatk1" min="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="spdef1">Sp. Def</label>
+                            <input type="number" id="spdef1" min="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="speed1">Speed</label>
+                            <input type="number" id="speed1" min="0" required>
+                        </div>
+
+                    </div>
+
+                    <div class="types">
+
+                        <div class="field">
+                            <label for="type1_1">Primary type</label>
+
+                            <input
+                                type="text"
+                                id="type1_1"
+                                placeholder="Search type..."
+                                autocomplete="off"
+                                required
+                            >
+
+                            <div id="typeList1_1" class="suggestions"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="type2_1">Secondary type (Optional)</label>
+
+                            <input
+                                type="text"
+                                id="type2_1"
+                                placeholder="Optional"
+                                autocomplete="off"
+                            >
+
+                            <div id="typeList2_1" class="suggestions"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+              
+
+                <div class="versus">VS</div>
+
+
+             
+
+                <div class="pokemon">
+
+                    <h2>Opponent's Pokémon</h2>
+
+                    <div class="pokemon-image">
+                        <img
+                            id="sprite2"
+                            alt="Opponent's Pokémon"
+                            class="pokemon-sprite"
+                        >
+                    </div>
+
+                    <div class="name-field">
+                        <label for="name2">Choose opponent's Pokémon</label>
+
+                        <input
+                            type="text"
+                            id="name2"
+                            placeholder="Search Pokédex..."
+                            autocomplete="off"
+                            required
+                        >
+
+                        <div id="list2" class="suggestions"></div>
+                    </div>
+
+                    <div class="stats">
+
+                        <div class="field">
+                            <label for="hp2">HP</label>
+                            <input type="number" id="hp2" min="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="attack2">Attack</label>
+                            <input type="number" id="attack2" min="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="defense2">Defense</label>
+                            <input type="number" id="defense2" min="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="spatk2">Sp. Atk</label>
+                            <input type="number" id="spatk2" min="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="spdef2">Sp. Def</label>
+                            <input type="number" id="spdef2" min="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="speed2">Speed</label>
+                            <input type="number" id="speed2" min="0" required>
+                        </div>
+
+                    </div>
+
+                    <div class="types">
+
+                        <div class="field">
+                            <label for="type1_2">Primary type</label>
+
+                            <input
+                                type="text"
+                                id="type1_2"
+                                placeholder="Search type..."
+                                autocomplete="off"
+                                required
+                            >
+
+                            <div id="typeList1_2" class="suggestions"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="type2_2">Secondary type (Optional)</label>
+
+                            <input
+                                type="text"
+                                id="type2_2"
+                                placeholder="Optional"
+                                autocomplete="off"
+                            >
+
+                            <div id="typeList2_2" class="suggestions"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+          
+
+            <div class="prediction">
+                <button type="submit" id="predictButton">
+                    Start Battle
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+
+    
+
+    <section id="page2" class="page hidden">
+
+        <header>
+            <img
+                src="assets/gott.jpg"
+                alt="Gotta Predict 'em All"
+                class="site-logo"
+            >
+
+            <h1>Pokémon Battle Predictor</h1>
+        </header>
+
+        <div class="result">
+
+            <h2>Battle result</h2>
+
+            <h1 id="winnerName"></h1>
+
+            <img
+                id="winnerSprite"
+                class="winner-sprite"
+                alt="Winning Pokémon"
+            >
+
+        </div>
+
+        <div class="new-prediction">
+            <button type="button" id="newPredictionButton">
+                New Battle
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+    document.querySelectorAll("input[required]").forEach(input => {
+
+        input.addEventListener("invalid", function () {
+
+            if (this.validity.valueMissing) {
+                this.setCustomValidity("Please fill out this field.");
+            }
+
+            else if (this.validity.rangeUnderflow) {
+                this.setCustomValidity("Please enter a valid value.");
+            }
+
+        });
+
+        input.addEventListener("input", function () {
+            this.setCustomValidity("");
+        });
+
+    });
+</script>
+
+</body>
+</html>

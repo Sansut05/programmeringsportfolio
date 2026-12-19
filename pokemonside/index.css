@@ -1,0 +1,770 @@
+/* =========================================
+   1. COLORS AND GENERAL SETTINGS
+========================================= */
+
+:root {
+    --pokemon-blue: #31569A;
+    --pokemon-dark-blue: #1D3265;
+    --pokemon-light-blue: #EAF1FC;
+    --pokemon-yellow: #F5CB3D;
+    --pokemon-white: #FFFFFF;
+    --pokemon-text: #26334A;
+    --pokemon-border: #C8D6EC;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--pokemon-white);
+    color: var(--pokemon-text);
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* =========================================
+   2. MAIN CONTAINER AND PAGES
+========================================= */
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 10px 25px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.page {
+    width: 100%;
+    max-width: 1250px;
+    min-height: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   3. HEADER AND LOGO
+========================================= */
+
+header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+header .site-logo {
+    display: block;
+    width: min(100%, 450px);
+    max-height: 95px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+header h1 {
+    width: 100%;
+    color: var(--pokemon-dark-blue);
+    font-size: clamp(18px, 2vw, 23px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: -7px;
+    text-align: center;
+}
+
+/* =========================================
+   4. POKEMON SELECTION
+========================================= */
+
+#predictionForm {
+    width: 100%;
+}
+
+.pokemon-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr);
+    align-items: center;
+    gap: 15px;
+}
+
+/* =========================================
+   5. POKEMON CARDS
+========================================= */
+
+.pokemon {
+    min-width: 0;
+    position: relative;
+    background: var(--pokemon-white);
+    border: 2px solid var(--pokemon-blue);
+    border-radius: 12px;
+    padding: 0 15px 15px;
+    box-shadow: 0 4px 12px rgba(29, 50, 101, 0.10);
+    overflow: visible;
+}
+
+.pokemon h2 {
+    background: var(--pokemon-blue);
+    color: var(--pokemon-white);
+    text-align: center;
+    font-size: clamp(16px, 1.8vw, 21px);
+    font-weight: 700;
+    padding: 11px 8px;
+    margin: 0 -15px 8px;
+    border-radius: 9px 9px 0 0;
+}
+
+/* =========================================
+   6. POKEMON IMAGES
+========================================= */
+
+.pokemon-image {
+    width: 100%;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 8px;
+}
+
+.pokemon-sprite {
+    display: none;
+    max-width: 125px;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* =========================================
+   7. NAME SEARCH
+========================================= */
+
+.name-field {
+    position: relative;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    color: var(--pokemon-dark-blue);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 10px;
+    border: 1px solid var(--pokemon-border);
+    border-radius: 6px;
+    background: var(--pokemon-light-blue);
+    color: var(--pokemon-text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: var(--pokemon-blue);
+    box-shadow: 0 0 0 2px rgba(49, 86, 154, 0.12);
+}
+
+input::placeholder {
+    color: #8290A6;
+}
+
+/* =========================================
+   8. AUTOCOMPLETE SUGGESTIONS
+========================================= */
+
+.name-field,
+.types .field {
+    position: relative;
+}
+
+.suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    max-height: 180px;
+    overflow-y: auto;
+    background: var(--pokemon-white);
+    border: 1px solid var(--pokemon-blue);
+    border-radius: 0 0 7px 7px;
+    box-shadow: 0 5px 12px rgba(29, 50, 101, 0.15);
+}
+
+.suggestions:empty {
+    display: none;
+}
+
+.suggestions > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    cursor: pointer;
+    background: var(--pokemon-white);
+    color: var(--pokemon-text);
+    font-size: 13px;
+}
+
+.suggestions > div:hover {
+    background: var(--pokemon-light-blue);
+}
+
+.suggestions img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+/* =========================================
+   9. STATS
+========================================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.field {
+    min-width: 0;
+    position: relative;
+}
+
+.stats .field {
+    background: var(--pokemon-light-blue);
+    padding: 7px;
+    border-radius: 7px;
+    border: 1px solid #D7E2F3;
+}
+
+.stats label {
+    text-align: center;
+    margin-bottom: 4px;
+    font-size: 11px;
+}
+
+.stats input {
+    background: var(--pokemon-white);
+    text-align: center;
+    padding: 7px 3px;
+    font-size: 13px;
+}
+
+/* =========================================
+   10. POKEMON TYPES
+========================================= */
+
+.types {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.types input {
+    background: var(--pokemon-light-blue);
+}
+
+/* =========================================
+   11. VERSUS
+========================================= */
+
+.versus {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: var(--pokemon-yellow);
+    border: 3px solid var(--pokemon-dark-blue);
+    color: var(--pokemon-dark-blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    font-weight: 900;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(29, 50, 101, 0.15);
+    justify-self: center;
+}
+
+/* =========================================
+   12. START BATTLE BUTTON
+========================================= */
+
+.prediction {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 17px;
+}
+
+button {
+    min-width: 190px;
+    padding: 12px 30px;
+    border: 2px solid var(--pokemon-dark-blue);
+    border-radius: 8px;
+    background: var(--pokemon-yellow);
+    color: var(--pokemon-dark-blue);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--pokemon-dark-blue);
+    transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+button:hover {
+    background: #FFDA58;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--pokemon-dark-blue);
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--pokemon-dark-blue);
+}
+
+/* =========================================
+   13. RESULT PAGE
+========================================= */
+
+#page2 {
+    min-height: calc(100vh - 35px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#page2.hidden {
+    display: none !important;
+}
+
+.result {
+    width: min(100%, 550px);
+    min-height: 350px;
+    margin: 15px auto 20px;
+    padding: 30px 20px;
+    border: 2px solid var(--pokemon-blue);
+    border-radius: 14px;
+    background: var(--pokemon-white);
+    box-shadow: 0 5px 15px rgba(29, 50, 101, 0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.result h2 {
+    color: var(--pokemon-blue);
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.result h1 {
+    color: var(--pokemon-dark-blue);
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 15px;
+}
+
+.winner-sprite {
+    display: none;
+    max-width: 220px;
+    max-height: 220px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.new-prediction {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* =========================================
+   14. DESKTOP: FIT ON ONE SCREEN
+========================================= */
+
+@media (min-width: 701px) {
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .container {
+        width: 100%;
+        height: 100dvh;
+        min-height: 0;
+        padding: 4px 25px 10px;
+        overflow: hidden;
+    }
+
+    #page1 {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #page1 header {
+        flex-shrink: 0;
+        margin-bottom: 10px;
+    }
+
+    #page1 header .site-logo {
+        width: min(100%, 430px);
+        max-height: 82px;
+    }
+
+    #page1 header h1 {
+        font-size: 19px;
+        margin-top: -5px;
+    }
+
+    #predictionForm {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .pokemon-container {
+        flex: 1;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr) 65px minmax(0, 1fr);
+        gap: 14px;
+        align-items: center;
+    }
+
+    .pokemon {
+        padding: 0 12px 12px;
+    }
+
+    .pokemon h2 {
+        padding: 9px 6px;
+        margin-left: -12px;
+        margin-right: -12px;
+        margin-bottom: 5px;
+        font-size: 18px;
+    }
+
+    .pokemon-image {
+        height: 85px;
+        margin: 0 0 5px;
+    }
+
+    .pokemon-sprite {
+        max-width: 125px;
+        max-height: 80px;
+    }
+
+    .name-field {
+        margin-bottom: 9px;
+    }
+
+    label {
+        font-size: 11px;
+        margin-bottom: 3px;
+    }
+
+    input {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .stats {
+        gap: 6px;
+        margin-bottom: 9px;
+    }
+
+    .stats .field {
+        padding: 5px;
+    }
+
+    .stats label {
+        font-size: 10px;
+        margin-bottom: 3px;
+    }
+
+    .stats input {
+        padding: 5px 3px;
+        font-size: 12px;
+    }
+
+    .types {
+        gap: 8px;
+    }
+
+    .versus {
+        width: 56px;
+        height: 56px;
+        font-size: 20px;
+    }
+
+    .prediction {
+        flex-shrink: 0;
+        margin-top: 12px;
+    }
+
+    .prediction button {
+        min-width: 190px;
+        padding: 10px 25px;
+        font-size: 15px;
+    }
+}
+
+/* =========================================
+   15. SHORT DESKTOP SCREENS
+========================================= */
+
+@media (min-width: 701px) and (max-height: 650px) {
+
+    html,
+    body {
+        height: auto;
+        min-height: 100%;
+        overflow-y: auto;
+    }
+
+    .container {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    #page1 {
+        height: auto;
+    }
+
+    .pokemon-container {
+        flex: initial;
+    }
+}
+
+/* =========================================
+   16. TABLET
+========================================= */
+
+@media (min-width: 701px) and (max-width: 900px) {
+
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .pokemon-container {
+        grid-template-columns: minmax(0, 1fr) 55px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .pokemon {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .pokemon h2 {
+        margin-left: -10px;
+        margin-right: -10px;
+    }
+
+    .versus {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+
+    .stats {
+        gap: 5px;
+    }
+
+    .stats .field {
+        padding: 4px;
+    }
+
+    .types {
+        gap: 6px;
+    }
+}
+
+/* =========================================
+   17. MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    html,
+    body {
+        min-height: 100%;
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .container {
+        min-height: 100vh;
+        height: auto;
+        padding: 12px 12px 30px;
+        overflow: visible;
+    }
+
+    header {
+        margin-bottom: 20px;
+    }
+
+    header .site-logo {
+        width: min(100%, 400px);
+        max-height: 85px;
+    }
+
+    header h1 {
+        font-size: 18px;
+        margin-top: -5px;
+    }
+
+    .pokemon-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .pokemon {
+        width: 100%;
+        padding: 0 14px 15px;
+    }
+
+    .pokemon h2 {
+        margin-left: -14px;
+        margin-right: -14px;
+        font-size: 18px;
+    }
+
+    .pokemon-image {
+        height: 110px;
+    }
+
+    .pokemon-sprite {
+        max-width: 130px;
+        max-height: 105px;
+    }
+
+    .versus {
+        width: 48px;
+        height: 48px;
+        font-size: 17px;
+        justify-self: center;
+        margin: 0;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stats .field {
+        padding: 7px 5px;
+    }
+
+    .stats label {
+        font-size: 11px;
+    }
+
+    .stats input {
+        font-size: 13px;
+    }
+
+    .types {
+        gap: 10px;
+    }
+
+    .prediction {
+        margin-top: 20px;
+    }
+
+    button {
+        width: min(100%, 280px);
+    }
+
+    #page2 {
+        min-height: 100vh;
+    }
+
+    .result {
+        min-height: 300px;
+        padding: 25px 15px;
+    }
+
+    .winner-sprite {
+        max-width: 190px;
+        max-height: 190px;
+    }
+}
+
+/* =========================================
+   18. SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .container {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .pokemon {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .pokemon h2 {
+        margin-left: -10px;
+        margin-right: -10px;
+    }
+
+    .stats {
+        gap: 5px;
+    }
+
+    .stats .field {
+        padding: 5px 3px;
+    }
+
+    .stats input {
+        padding: 6px 2px;
+        font-size: 12px;
+    }
+
+    .types {
+        gap: 6px;
+    }
+}
