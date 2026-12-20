@@ -53,7 +53,7 @@ function getSpriteUrl(pokemon) {
 
     let sprites = pokemon.sprites;
 
-    // Convert CSV text into an object
+   
 
     if (typeof sprites === "string") {
 
@@ -62,7 +62,7 @@ function getSpriteUrl(pokemon) {
 
         } catch (error) {
 
-            // Fallback if the CSV uses single quotes
+            
 
             try {
                 sprites = JSON.parse(
@@ -81,7 +81,7 @@ function getSpriteUrl(pokemon) {
         }
     }
 
-    // Prefer animated sprite, otherwise use normal
+   
 
     if (sprites && typeof sprites === "object") {
         return sprites.animated || sprites.normal || "";
@@ -192,7 +192,6 @@ function createList(inputId, listId, getData, onSelect, getImage = null) {
 
         const search = input.value.toLowerCase().trim();
 
-        // Clear previous selection
 
         onSelect(null);
 
@@ -202,19 +201,19 @@ function createList(inputId, listId, getData, onSelect, getImage = null) {
             return;
         }
 
-        // Filter suggestions
+        
 
         const filteredData = getData().filter(item =>
             item.toLowerCase().includes(search)
         );
 
-        // Create suggestions
+       
 
         filteredData.slice(0, 10).forEach(item => {
 
             const suggestion = document.createElement("div");
 
-            // Add Pokémon image
+            
 
             if (getImage) {
 
@@ -232,7 +231,7 @@ function createList(inputId, listId, getData, onSelect, getImage = null) {
                 }
             }
 
-            // Add name
+          
 
             const name = document.createElement("span");
 
@@ -240,7 +239,7 @@ function createList(inputId, listId, getData, onSelect, getImage = null) {
 
             suggestion.appendChild(name);
 
-            // Select suggestion
+          
 
             suggestion.addEventListener("mousedown", event => {
 
@@ -258,7 +257,7 @@ function createList(inputId, listId, getData, onSelect, getImage = null) {
 
         });
 
-        // No matches
+       
 
         if (filteredData.length === 0) {
 
@@ -343,17 +342,15 @@ function createTypeSearch(inputId, listId) {
 
 
 
-// Pokemon names
+
 
 createPokemonSearch("name1", "list1", 1);
 createPokemonSearch("name2", "list2", 2);
 
-// Pokemon 1 types
 
 createTypeSearch("type1_1", "typeList1_1");
 createTypeSearch("type2_1", "typeList2_1");
 
-// Pokemon 2 types
 
 createTypeSearch("type1_2", "typeList1_2");
 createTypeSearch("type2_2", "typeList2_2");
@@ -407,9 +404,7 @@ function getPokemonInput(number) {
 
 function predictBattle(pokemon1, pokemon2) {
 
-    // Temporary dummy prediction.
-    // The neural network will replace this function later.
-
+    
     return "Charizard";
 
 }
@@ -463,7 +458,7 @@ document.getElementById("predictionForm").addEventListener("submit", event => {
 
     event.preventDefault();
 
-    // Check Pokémon names
+   
 
     if (!selectedPokemon.name1 || !selectedPokemon.name2) {
 
@@ -473,7 +468,7 @@ document.getElementById("predictionForm").addEventListener("submit", event => {
 
     }
 
-    // Check required Type 1 fields
+
 
     const requiredTypes = [
         "type1_1",
@@ -497,7 +492,7 @@ document.getElementById("predictionForm").addEventListener("submit", event => {
 
     }
 
-    // Check optional Type 2 fields
+  
 
     const optionalTypes = [
         "type2_1",
@@ -532,7 +527,7 @@ document.getElementById("predictionForm").addEventListener("submit", event => {
     console.log("Pokémon 1:", pokemon1);
     console.log("Pokémon 2:", pokemon2);
 
-    // Temporary dummy prediction
+
 
     const winner = predictBattle(pokemon1, pokemon2);
 
@@ -544,26 +539,24 @@ document.getElementById("predictionForm").addEventListener("submit", event => {
 
 document.getElementById("newPredictionButton").addEventListener("click", () => {
 
-    // Reset form
+    
 
     document.getElementById("predictionForm").reset();
 
-    // Clear selected Pokémon
+    
 
     selectedPokemon.name1 = null;
     selectedPokemon.name2 = null;
 
-    // Clear selected types
+    
 
     selectedTypes = {};
 
-    // Clear suggestions
 
     document.querySelectorAll(".suggestions").forEach(list => {
         list.innerHTML = "";
     });
 
-    // Clear result
 
     document.getElementById("winnerName").textContent = "";
 
@@ -572,12 +565,11 @@ document.getElementById("newPredictionButton").addEventListener("click", () => {
     winnerImage.removeAttribute("src");
     winnerImage.style.display = "none";
 
-    // Clear Pokémon fields and images
+
 
     clearPokemonFields(1);
     clearPokemonFields(2);
 
-    // Return to page 1
 
     shiftPage("#page1");
 
