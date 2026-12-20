@@ -1,6 +1,4 @@
-// ======================================
-// POKEMON DATA
-// ======================================
+
 
 let pokemonData = [];
 let pokemonNames = [];
@@ -13,9 +11,7 @@ let selectedPokemon = {
 
 let selectedTypes = {};
 
-// ======================================
-// LOAD CSV FILE
-// ======================================
+
 
 Papa.parse("assets/final_pokemon.csv", {
 
@@ -47,9 +43,7 @@ Papa.parse("assets/final_pokemon.csv", {
 
 });
 
-// ======================================
-// GET POKEMON SPRITE
-// ======================================
+
 
 function getSpriteUrl(pokemon) {
 
@@ -96,9 +90,7 @@ function getSpriteUrl(pokemon) {
     return "";
 }
 
-// ======================================
-// DISPLAY POKEMON SPRITE
-// ======================================
+
 
 function displayPokemonSprite(number, pokemon) {
 
@@ -118,9 +110,6 @@ function displayPokemonSprite(number, pokemon) {
     }
 }
 
-// ======================================
-// AUTOFILL POKEMON DATA
-// ======================================
 
 function fillPokemonFields(number, pokemon) {
 
@@ -157,9 +146,7 @@ function fillPokemonFields(number, pokemon) {
     displayPokemonSprite(number, pokemon);
 }
 
-// ======================================
-// CLEAR POKEMON DATA
-// ======================================
+
 
 function clearPokemonFields(number) {
 
@@ -194,9 +181,7 @@ function clearPokemonFields(number) {
     image.style.display = "none";
 }
 
-// ======================================
-// GENERAL AUTOCOMPLETE FUNCTION
-// ======================================
+
 
 function createList(inputId, listId, getData, onSelect, getImage = null) {
 
@@ -289,9 +274,7 @@ function createList(inputId, listId, getData, onSelect, getImage = null) {
 
 }
 
-// ======================================
-// POKEMON NAME AUTOCOMPLETE
-// ======================================
+
 
 function createPokemonSearch(inputId, listId, number) {
 
@@ -338,9 +321,6 @@ function createPokemonSearch(inputId, listId, number) {
 
 }
 
-// ======================================
-// TYPE AUTOCOMPLETE
-// ======================================
 
 function createTypeSearch(inputId, listId) {
 
@@ -361,9 +341,7 @@ function createTypeSearch(inputId, listId) {
 
 }
 
-// ======================================
-// CREATE AUTOCOMPLETE FIELDS
-// ======================================
+
 
 // Pokemon names
 
@@ -380,9 +358,7 @@ createTypeSearch("type2_1", "typeList2_1");
 createTypeSearch("type1_2", "typeList1_2");
 createTypeSearch("type2_2", "typeList2_2");
 
-// ======================================
-// CLOSE SUGGESTIONS
-// ======================================
+
 
 document.addEventListener("click", event => {
 
@@ -399,9 +375,7 @@ document.addEventListener("click", event => {
 
 });
 
-// ======================================
-// GET POKEMON INPUT
-// ======================================
+
 
 function getPokemonInput(number) {
 
@@ -429,9 +403,7 @@ function getPokemonInput(number) {
 
 }
 
-// ======================================
-// DUMMY PREDICTION
-// ======================================
+
 
 function predictBattle(pokemon1, pokemon2) {
 
@@ -442,9 +414,7 @@ function predictBattle(pokemon1, pokemon2) {
 
 }
 
-// ======================================
-// CHANGE PAGE
-// ======================================
+
 
 function shiftPage(pageId) {
 
@@ -456,9 +426,7 @@ function shiftPage(pageId) {
 
 }
 
-// ======================================
-// SHOW RESULT
-// ======================================
+
 
 function showResult(predictedPokemon) {
 
@@ -489,9 +457,7 @@ function showResult(predictedPokemon) {
 
 }
 
-// ======================================
-// PREDICTION FORM
-// ======================================
+
 
 document.getElementById("predictionForm").addEventListener("submit", event => {
 
@@ -574,9 +540,7 @@ document.getElementById("predictionForm").addEventListener("submit", event => {
 
 });
 
-// ======================================
-// NEW PREDICTION
-// ======================================
+
 
 document.getElementById("newPredictionButton").addEventListener("click", () => {
 

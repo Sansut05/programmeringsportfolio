@@ -5,9 +5,6 @@ let normalizedTrainingSet
 let minMaxValues = []
 let Trainfile = './assets/train2.csv'
 
-
-
-
 let featV = [
     'Type 1',
     'Type 2',
@@ -19,12 +16,6 @@ let featV = [
     'Speed'
 ]
 
-
-
-
-
-
-
 function preload() {
     // Indlæser datafil før programmet starter
     table = loadTable(Trainfile, 'csv', 'header')
@@ -32,9 +23,6 @@ function preload() {
     console.log(table);
     console.log(featV);
 }
-
-
-
 
 function cleanData(){ 
     let rows = table.rows
@@ -64,7 +52,6 @@ function cleanData(){
         
         if(inputFirst.every(feature =>!isNaN(feature)) && inputSecond.every(feature=> !isNaN(feature)) && !isNaN(targetV))
             {
-                
                 return { inputFirst, inputSecond, targetV };
             }
             
@@ -74,8 +61,7 @@ function cleanData(){
         console.log("Anden Pokémon:", data[0].inputSecond);
         console.log("Winner:", data[0].targetV);
         console.log(data[1]);
-        
-        
+      
         select('#Winner').html()
     }
     
@@ -93,32 +79,29 @@ function cleanData(){
         let TestSet = data.slice(data.length * 0.9);
         
         return{TrainingSet,ValidationSet,TestSet}
-        
     }
     
+  
+    function normalize(value, min, max) {
+        return (value - min) / (max - min);
+    }
 
-   
-    
-function normalize(value, min, max) {
-    return (value - min) / (max - min);
-}
+    function normalizeData(TrainingSet,ValidationSet,TestSet){
+    console.log("Modtaget TrainingSet:", TrainingSet);
+        for (let i = 0; i <= 7; i++) {
 
-function normalizeData(TrainingSet,ValidationSet,TestSet){
-console.log("Modtaget TrainingSet:", TrainingSet);
-    for (let i = 0; i <= 7; i++) {
+        let values = TrainingSet.flatMap(p => [
+            p.inputFirst[i],
+            p.inputSecond[i]
+        ]);
 
-    let values = TrainingSet.flatMap(p => [
-        p.inputFirst[i],
-        p.inputSecond[i]
-    ]);
+        let min = Math.min(...values);
+        let max = Math.max(...values);
 
-    let min = Math.min(...values);
-    let max = Math.max(...values);
+        minMaxValues[i] = {min, max};
 
-    minMaxValues[i] = {min, max};
-
-    [TrainingSet,ValidationSet,TestSet].forEach(set => {
-        set.forEach(p =>{
+        [TrainingSet,ValidationSet,TestSet].forEach(set => {
+            set.forEach(p =>{
 
             p.inputFirst[i] = normalize(p.inputFirst[i], min, max);
             p.inputSecond[i] = normalize(p.inputSecond[i], min, max);
@@ -132,7 +115,4 @@ console.log("Modtaget TrainingSet:", TrainingSet);
     return TrainingSet;
     
      // min og max ud
-
-
-
 }

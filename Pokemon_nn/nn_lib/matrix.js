@@ -5,10 +5,7 @@ constructor(rows, cols){
     this.cols = cols;
     this.data = [];
     
-    this.data = Array(this.rows).fill().map(() => Array(this.cols).fill(0));
-
-
-   
+    this.data = Array(this.rows).fill().map(() => Array(this.cols).fill(0));   
 }
 
 static fromArray(arr){

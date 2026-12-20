@@ -3,7 +3,6 @@ function sigmoid(x){
 }
 
 function dsigmoid(y){
-   // return sigmoid(x) * (1- sigmoid(x));
    return y * (1-y);
 }
 
@@ -44,12 +43,12 @@ this.learning_rate =0.5;
 
         // sending back to the caller!
         return output.toArray();
-
-
-        //lots of matrix math
-
+        
     }
+
+        
     train(input_array, target_array){
+        //lots of matrix math
            // generating the Hidden Outputs
         let inputs = Matrix.fromArray(input_array);
         let hidden = Matrix.multiply(this.weights_ih, inputs);
