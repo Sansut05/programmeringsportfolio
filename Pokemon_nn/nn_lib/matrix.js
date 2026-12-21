@@ -23,7 +23,7 @@ static subtract(a, b){
        
         return;
     }
-    //return a new Matrix a-b
+    
     return new Matrix(a.rows, a.cols)
       .map((_, i, j) => a.data[i][j] - b.data[i][j]);
     
